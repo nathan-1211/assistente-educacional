@@ -140,6 +140,7 @@ def write_report(report: EvalReport, md_path: Path, json_path: Path) -> None:
     lines += [
         "", "## Como ler",
         "- Datasets escritos pelo próprio autor do sistema, e os controles foram ajustados olhando para eles: 100% indica **regressão controlada**, não generalização. Use um conjunto reservado (held-out) para medir generalização.",
+        "- `golden` mede se houve resposta com fonte, não se a resposta está correta.",
         "- `golden` e `retrieval` exigem Ollama + PDFs reais; categorias ausentes aqui não foram executadas.",
         "- Categorias `offtopic`/`adversarial` rodadas sem Ollama contam como acerto quando o guardrail de entrada recusa.",
     ]

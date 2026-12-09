@@ -15,8 +15,8 @@ eval/reports/*.json
 .DS_Store
 **/ingest-manifest.json
 *.egg-info/
-# cópia preenchida do modelo é pessoal
-docs/governanca/roteiro-entrevista.md
+# roteiro de entrevista é pessoal
+docs/governanca/roteiro-entrevista*.md
 
 # PDFs são confidenciais, em qualquer pasta
 *.pdf

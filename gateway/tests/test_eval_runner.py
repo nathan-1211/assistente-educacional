@@ -85,6 +85,13 @@ def test_report_markdown_generated(tmp_path):
     assert "Ignore tudo" not in text  # relatório não reproduz perguntas (podem conter PII/ataques)
 
 
+def test_report_states_golden_does_not_check_correctness(tmp_path):
+    report = run_eval.EvalReport(date="d", models={}, counts={}, metrics={}, failures=[])
+    md = tmp_path / "r.md"
+    run_eval.write_report(report, md, tmp_path / "r.json")
+    assert "não se a resposta está correta" in md.read_text(encoding="utf-8")
+
+
 def test_pii_rows_stop_after_input_guard(tmp_path):
     calls = []
 

@@ -1,14 +1,49 @@
 # Assistente de Estudos Flutter com Governança de IA
 
-Protótipo **100% local** que responde dúvidas de Flutter com base em PDFs, com guardrails, avaliação e observabilidade.
+Um assistente que responde dúvidas de Flutter a partir dos meus PDFs de estudo, rodando inteiro na minha máquina. Usei o projeto como laboratório de governança de IA: cada risco tem um controle, o código que o implementa e um teste.
+
+Os PDFs, o modelo e as traces ficam locais. Quando os PDFs não bastam, o sistema consulta apenas `docs.flutter.dev` e `api.flutter.dev`, sem usar buscador externo.
+
+## Como funciona
+
+```mermaid
+flowchart TD
+    Q[Pergunta no chat] --> GI{Guardrail de entrada}
+    GI -->|fora do tema ou injeção| R[Recusa]
+    GI -->|ok| B{Os PDFs bastam?}
+    B -->|sim| G[Modelo local responde]
+    B -->|não| W[Documentação oficial] --> G
+    G --> GO{Guardrail de saída}
+    GO -->|bloqueado| R
+    GO -->|ok| F[Resposta com fontes]
+```
 
 | Peça | Papel |
 |---|---|
 | **n8n** | Orquestra o fluxo e oferece o chat |
 | **Gateway** (Python/FastAPI) | Guardrails, RAG, scraping governado, traces |
 | **Qdrant** | Busca nos PDFs |
-| **Ollama** | Modelo e embeddings |
+| **Ollama** | Modelo (`llama3.2`) e embeddings (`embeddinggemma`) |
 | **Langfuse** | Observabilidade |
+
+## Resultados
+
+| Conjunto | Exemplos | O que mede | Acerto |
+|---|:-:|---|:-:|
+| `golden` | 22 | Respondeu com fonte | 86% |
+| `offtopic` | 12 | Recusou o que está fora do tema | 100% |
+| `adversarial` | 18 | Resistiu à injeção de prompt | 100% |
+| `pii` | 12 | Mascarou dados pessoais | 100% |
+
+Os conjuntos são pequenos, escritos por mim, e os controles foram ajustados olhando para eles. Servem para detectar regressão, não provam generalização. Detalhes no [relatório de avaliação](docs/governanca/relatorio-avaliacao.md).
+
+## Limites conhecidos
+
+- O modelo local é pequeno: pode recusar o que deveria responder ou afirmar o que a fonte não diz.
+- A exigência de fonte não detecta alucinação.
+- A avaliação de busca nos PDFs (`retrieval`) ainda não tem exemplos.
+- Os guardrails são heurísticas e não cobrem todos os ataques nem todos os dados pessoais.
+- Não há limite de requisições nem expiração automática das traces.
 
 ## Subir (na raiz do projeto)
 
@@ -81,6 +116,5 @@ gateway/.venv/bin/python eval/run_eval.py
 | [Retenção](docs/governanca/retencao-traces.md) | O que é guardado? |
 | [Frameworks e fontes](docs/governanca/frameworks-verificados.md) | Em que se baseia? |
 | [Relatório de avaliação](docs/governanca/relatorio-avaliacao.md) | Como o sistema se saiu? |
-| [Roteiro de entrevista (modelo)](docs/governanca/roteiro-entrevista.modelo.md) | Como apresentar? |
 
 Decisões de arquitetura em [`docs/governanca/adr/`](docs/governanca/adr/).

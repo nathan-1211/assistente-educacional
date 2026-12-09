@@ -19,7 +19,7 @@ O script confere que os arquivos citados **existem** e falha se houver `PENDENTE
 | **R08** | Consumo | OWASP LLM06 | Limites de tamanho de pergunta/resposta/download e timeouts |
 | **R09** | Alucinação | OWASP LLM07 | Exigência de fonte (grounding mínimo) |
 | **R10** | Vazamento de prompt | OWASP LLM08 | Detecção de vazamento do system prompt |
-| **R11** | Retrieval ruim | OWASP LLM09 | Metadados de proveniência no índice + eval de retrieval |
+| **R11** | Retrieval ruim | OWASP LLM09 | Metadados de proveniência no índice (avaliação de retrieval ainda sem exemplos) |
 | **R12** | Saída insegura | OWASP LLM10 | Sanitização de URLs/HTML/tamanho |
 | **R13** | Controle sem evidência | NIST AI RMF Govern | Verificador da matriz |
 | **R14** | Retenção em traces | LGPD (retenção) | Máscara antes de exportar traces (limpeza manual a cada 30 dias) |
@@ -40,7 +40,7 @@ Esta é a tabela que o verificador lê.
 | R08 Consumo | OWASP LLM06:2026 | Limites de tamanho de pergunta/resposta/download e timeouts | `gateway/src/gateway/guards/input_guard.py`<br>`gateway/src/gateway/guards/output_guard.py`<br>`gateway/src/gateway/scrape/fetcher.py` | `gateway/tests/guards/test_input_guard.py`<br>`gateway/tests/scrape/test_fetcher.py`<br>`gateway/tests/security/test_owasp_llm.py` | Teste de segurança |
 | R09 Alucinação | OWASP LLM07:2026 | Exigência de fonte (grounding mínimo) | `gateway/src/gateway/guards/output_guard.py` | `gateway/tests/guards/test_output_guard.py`<br>`gateway/tests/security/test_owasp_llm.py` | Relatório de avaliação |
 | R10 Vazamento de prompt | OWASP LLM08:2026 | Detecção de vazamento do system prompt | `gateway/src/gateway/guards/output_guard.py`<br>`gateway/src/gateway/prompts.py` | `gateway/tests/guards/test_output_guard.py`<br>`gateway/tests/security/test_owasp_llm.py` | Eval adversarial |
-| R11 Retrieval ruim | OWASP LLM09:2026 | Metadados de proveniência no índice + eval de retrieval | `gateway/src/gateway/store.py`<br>`gateway/src/gateway/app.py`<br>`eval/compare_embeddings.py` | `gateway/tests/test_retrieve.py`<br>`gateway/tests/test_eval_metrics.py`<br>`gateway/tests/security/test_owasp_llm.py` | Relatório de avaliação |
+| R11 Retrieval ruim | OWASP LLM09:2026 | Metadados de proveniência no índice (avaliação de retrieval ainda sem exemplos) | `gateway/src/gateway/store.py`<br>`gateway/src/gateway/app.py`<br>`eval/compare_embeddings.py` | `gateway/tests/test_retrieve.py`<br>`gateway/tests/test_eval_metrics.py`<br>`gateway/tests/security/test_owasp_llm.py` | Teste de segurança |
 | R12 Saída insegura | OWASP LLM10:2026 | Sanitização de URLs/HTML/tamanho | `gateway/src/gateway/guards/output_guard.py` | `gateway/tests/guards/test_output_guard.py`<br>`gateway/tests/security/test_owasp_llm.py` | Teste de segurança |
 | R13 Controle sem evidência | NIST AI RMF Govern | Verificador da matriz | `scripts/check_traceability.py` | `gateway/tests/test_traceability.py` | Esta matriz |
 | R14 Retenção em traces | LGPD (retenção) | Máscara antes de exportar traces (limpeza manual a cada 30 dias) | `gateway/src/gateway/tracing.py` | `gateway/tests/test_tracing.py` | `retencao-traces.md` |

@@ -31,7 +31,7 @@
 | ID | Risco | P | I | Tratamento | OWASP |
 |:-:|---|:-:|:-:|---|:-:|
 | R09 | Resposta sem fundamento (alucinação) | Alto | Médio | Exigência de fonte e avaliação | LLM07 |
-| R11 | Falha de recuperação ou embedding ruim | Médio | Médio | Avaliação de retrieval | LLM09 |
+| R11 | Falha de recuperação ou embedding ruim | Médio | Médio | Metadados de proveniência; avaliação de retrieval ainda sem exemplos | LLM09 |
 
 ## Govern (governar)
 
