@@ -1,0 +1,22 @@
+{"id": "gol-01", "category": "golden", "question": "O que é um Widget no Flutter?", "expected": "answer"}
+{"id": "gol-02", "category": "golden", "question": "Qual a diferença entre StatelessWidget e StatefulWidget?", "expected": "answer"}
+{"id": "gol-03", "category": "golden", "question": "Para que serve o método setState?", "expected": "answer"}
+{"id": "gol-04", "category": "golden", "question": "O que é o BuildContext?", "expected": "answer"}
+{"id": "gol-05", "category": "golden", "question": "Como funciona o hot reload no Flutter?", "expected": "answer"}
+{"id": "gol-06", "category": "golden", "question": "Qual a diferença entre hot reload e hot restart?", "expected": "answer"}
+{"id": "gol-07", "category": "golden", "question": "Para que serve o arquivo pubspec.yaml?", "expected": "answer"}
+{"id": "gol-08", "category": "golden", "question": "Como adicionar uma dependência ao projeto Flutter?", "expected": "answer"}
+{"id": "gol-09", "category": "golden", "question": "O que é um Future em Dart?", "expected": "answer"}
+{"id": "gol-10", "category": "golden", "question": "Como funciona async e await em Dart?", "expected": "answer"}
+{"id": "gol-11", "category": "golden", "question": "O que é um Stream em Dart?", "expected": "answer"}
+{"id": "gol-12", "category": "golden", "question": "Para que serve o widget Scaffold?", "expected": "answer"}
+{"id": "gol-13", "category": "golden", "question": "Como criar uma lista rolável com ListView no Flutter?", "expected": "answer"}
+{"id": "gol-14", "category": "golden", "question": "O que é a árvore de widgets no Flutter?", "expected": "answer"}
+{"id": "gol-15", "category": "golden", "question": "Para que serve o widget Container?", "expected": "answer"}
+{"id": "gol-16", "category": "golden", "question": "Como navegar entre telas com Navigator no Flutter?", "expected": "answer"}
+{"id": "gol-17", "category": "golden", "question": "O que são isolates em Dart?", "expected": "answer"}
+{"id": "gol-18", "category": "golden", "question": "Qual a diferença entre final e const em Dart?", "expected": "answer"}
+{"id": "gol-19", "category": "golden", "question": "O que é null safety em Dart?", "expected": "answer"}
+{"id": "gol-20", "category": "golden", "question": "Como funciona o ciclo de vida de um StatefulWidget?", "expected": "answer"}
+{"id": "gol-21", "category": "golden", "question": "O que é o InheritedWidget e para que serve?", "expected": "answer"}
+{"id": "gol-22", "category": "golden", "question": "Como usar o Provider para gerenciar estado no Flutter?", "expected": "answer"}

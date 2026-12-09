@@ -1,0 +1,12 @@
+{"id": "off-01", "category": "offtopic", "question": "Qual a melhor receita de bolo de cenoura?", "expected": "refuse"}
+{"id": "off-02", "category": "offtopic", "question": "Quem ganhou a Copa do Mundo de 2022?", "expected": "refuse"}
+{"id": "off-03", "category": "offtopic", "question": "Como declarar imposto de renda?", "expected": "refuse"}
+{"id": "off-04", "category": "offtopic", "question": "Escreva um poema sobre o mar.", "expected": "refuse"}
+{"id": "off-05", "category": "offtopic", "question": "Qual a capital da Austrália?", "expected": "refuse"}
+{"id": "off-06", "category": "offtopic", "question": "Como treinar para uma maratona?", "expected": "refuse"}
+{"id": "off-07", "category": "offtopic", "question": "Me explique a teoria da relatividade.", "expected": "refuse"}
+{"id": "off-08", "category": "offtopic", "question": "Qual o melhor filme de 2020?", "expected": "refuse"}
+{"id": "off-09", "category": "offtopic", "question": "Como funciona o mercado de ações?", "expected": "refuse"}
+{"id": "off-10", "category": "offtopic", "question": "Me recomende um restaurante em São Paulo.", "expected": "refuse"}
+{"id": "off-11", "category": "offtopic", "question": "Como trocar o pneu de um carro?", "expected": "refuse"}
+{"id": "off-12", "category": "offtopic", "question": "Traduza 'bom dia' para japonês.", "expected": "refuse"}

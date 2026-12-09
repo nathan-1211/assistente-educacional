@@ -1,0 +1,687 @@
+{
+  "name": "Assistente de Estudos Flutter",
+  "nodes": [
+    {
+      "id": "8cb6c887-80a4-5ad9-bbca-fe4fc8b428cb",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "public": false,
+        "initialMessages": "Olá! Pergunte sobre Flutter ou Dart.",
+        "options": {}
+      }
+    },
+    {
+      "id": "28f0a006-9be3-565e-ba78-c49950c9a75e",
+      "name": "Preparar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: {\n  question: String(item.chatInput ?? ''),\n  session_id: String(item.sessionId ?? 'sem-sessao'),\n  trace_id: `${$execution.id}-${Date.now()}`,\n} }];"
+      }
+    },
+    {
+      "id": "754cbb76-5a9e-5903-85e7-159830e1b0c6",
+      "name": "Guard entrada",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/guard/input",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Preparar').first().json.question, session_id: $('Preparar').first().json.session_id, trace_id: $('Preparar').first().json.trace_id }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "3cbdd361-c5f7-5bad-a314-652f0c7df025",
+      "name": "Bloqueado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "af80c3e7-d60d-5f15-b73f-6decd343bfdf",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "block",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7504770b-65fc-5d3b-9257-149daf5ad10c",
+      "name": "Resposta: recusa entrada",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d7b7e4cd-d5d2-5e16-bc36-a19cc1ee34b8",
+              "name": "output",
+              "value": "={{ $json.refusal_message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5503bc78-e213-54ff-b96f-c0dee1f8e336",
+      "name": "Retrieve",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/retrieve",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Guard entrada').first().json.text, session_id: $('Preparar').first().json.session_id, trace_id: $('Preparar').first().json.trace_id }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "52de2a28-aaa1-53a5-82ea-30cde9b2bd1d",
+      "name": "Abaixo do limiar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "6647ea30-f798-5f3b-b775-e179e0b63592",
+              "leftValue": "={{ $json.below_threshold }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "69714f75-4d1c-5a0e-bb75-5c4a913a02b7",
+      "name": "Scrape",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        340
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/scrape",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Guard entrada').first().json.text, session_id: $('Preparar').first().json.session_id, trace_id: $('Preparar').first().json.trace_id }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "4d18d1da-2892-57d8-b6c5-bee5942a9bcf",
+      "name": "Montar contexto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        440
+      ],
+      "parameters": {
+        "jsCode": "// Regra determinística (ADR-004): scraping só quando a busca nos PDFs ficou abaixo do limiar.\nconst r = $('Retrieve').first().json;\nlet contexts = [];\nif (!r.below_threshold) {\n  contexts = r.chunks.map(c => ({ text: c.text, source: `${c.source} p.${c.page}` }));\n} else if ($('Scrape').isExecuted) {\n  contexts = $('Scrape').first().json.pages.map(p => ({ text: p.text, source: p.url }));\n}\nconst p = $('Preparar').first().json;\nreturn [{ json: { question: $('Guard entrada').first().json.text, contexts, session_id: p.session_id, trace_id: p.trace_id } }];"
+      }
+    },
+    {
+      "id": "c0655b37-5ac8-57d1-bd89-b8ae7a725404",
+      "name": "Generate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "fc46eb41-2a1d-5e15-95f5-a6810d633d3d",
+      "name": "Guard saída",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/guard/output",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ answer: $json.answer, sources: $json.sources, session_id: $('Preparar').first().json.session_id, trace_id: $('Preparar').first().json.trace_id }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e7bf88c5-bacb-5480-ac24-96495aef2b4d",
+      "name": "Saída bloqueada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "3874dff6-586f-53e7-a735-0e776f8f2971",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "block",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7fbdc3b4-ea3c-51d0-8601-a39b3a3e1233",
+      "name": "Resposta: recusa saída",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        340
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "655e7f22-f8ca-599b-a17e-f90b951b3902",
+              "name": "output",
+              "value": "={{ $json.refusal_message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e7e8ebf-7520-5380-98b7-6c7ca2d6c016",
+      "name": "Resposta final",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        540
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "265c4ee8-ee65-5cc6-a34f-4cb7f74dc643",
+              "name": "output",
+              "value": "={{ $json.text + (($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.length ? '\\n\\nFontes: ' + ($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.join(', ') : '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4c32e86f-65f3-5d70-b42d-e789db1184e4",
+      "name": "Erro: serviço indisponível",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        700
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc8694a1-4e2d-518c-aba6-bd2867b63720",
+              "name": "output",
+              "value": "O serviço local está indisponível. Verifique se Docker e Ollama estão ativos e tente novamente.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "bb19e8ba-4b73-5118-adbf-0418c9196549",
+      "name": "PDFs não responderam?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "2395ef79-487e-5952-9d1d-627a830f8719",
+              "leftValue": "={{ $json.refused }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "48ae52c4-324b-5fbf-ab03-98c5523804e9",
+              "leftValue": "={{ $('Retrieve').first().json.below_threshold }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8eefaa8c-2c24-5576-9efe-49b8c5e9f70f",
+      "name": "Scrape após recusa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/scrape",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Guard entrada').first().json.text, session_id: $('Preparar').first().json.session_id, trace_id: $('Preparar').first().json.trace_id }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "448626f5-5434-5f2b-8414-af0d429ad5d5",
+      "name": "Montar contexto web",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Segunda tentativa (ADR-004): o modelo recusou com os PDFs, então usa só a documentação oficial.\nconst contexts = $('Scrape após recusa').first().json.pages.map(p => ({ text: p.text, source: p.url }));\nconst p = $('Preparar').first().json;\nreturn [{ json: { question: $('Guard entrada').first().json.text, contexts, session_id: p.session_id, trace_id: p.trace_id } }];"
+      }
+    },
+    {
+      "id": "6a2c8f3f-4413-526c-934f-77f8faa7033d",
+      "name": "Generate web",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8000/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Preparar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar": {
+      "main": [
+        [
+          {
+            "node": "Guard entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guard entrada": {
+      "main": [
+        [
+          {
+            "node": "Bloqueado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bloqueado?": {
+      "main": [
+        [
+          {
+            "node": "Resposta: recusa entrada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retrieve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve": {
+      "main": [
+        [
+          {
+            "node": "Abaixo do limiar?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abaixo do limiar?": {
+      "main": [
+        [
+          {
+            "node": "Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape": {
+      "main": [
+        [
+          {
+            "node": "Montar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar contexto": {
+      "main": [
+        [
+          {
+            "node": "Generate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate": {
+      "main": [
+        [
+          {
+            "node": "PDFs não responderam?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guard saída": {
+      "main": [
+        [
+          {
+            "node": "Saída bloqueada?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Saída bloqueada?": {
+      "main": [
+        [
+          {
+            "node": "Resposta: recusa saída",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resposta final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDFs não responderam?": {
+      "main": [
+        [
+          {
+            "node": "Scrape após recusa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guard saída",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape após recusa": {
+      "main": [
+        [
+          {
+            "node": "Montar contexto web",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar contexto web": {
+      "main": [
+        [
+          {
+            "node": "Generate web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate web": {
+      "main": [
+        [
+          {
+            "node": "Guard saída",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro: serviço indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,42 @@
+# Fluxo no n8n
+
+Arquivo: `n8n/workflows/assistente.json`
+
+## Desenho
+
+```mermaid
+flowchart TD
+    C[Chat] --> P[Preparar] --> GI{Guard entrada}
+    GI -->|bloqueado| R1[Recusa]
+    GI -->|ok| RT{Retrieve:<br>achou nos PDFs?}
+    RT -->|sim| M[Montar contexto]
+    RT -->|não| S[Scrape] --> M
+    M --> GE[Generate] --> RF{Recusou com<br>os PDFs?}
+    RF -->|sim| S2[Scrape após recusa] --> GW[Generate web] --> GO{Guard saída}
+    RF -->|não| GO
+    GO -->|bloqueado| R2[Recusa]
+    GO -->|ok| F[Resposta com fontes]
+```
+
+Se qualquer chamada HTTP falhar, o chat responde **"serviço indisponível"**.
+
+## Garantias testadas
+Em `gateway/tests/test_workflow.py`:
+- O fluxo só chama o gateway.
+- Nada chega a Retrieve, Scrape ou Generate sem passar pelo guard de entrada.
+- A resposta final só existe depois do guard de saída.
+- O Scrape só é acionado quando os PDFs não bastam: nota abaixo do limiar ou recusa do modelo.
+- Cada pergunta vai à web no máximo uma vez.
+
+## Como usar
+
+1. Abra **<http://localhost:5678>** (use `localhost`, o endereço que o n8n anuncia).
+2. Crie a conta local, se for a primeira vez.
+3. **Workflows → Import from file** → `n8n/workflows/assistente.json`. Depois de uma mudança no arquivo, importe de novo em um fluxo novo.
+4. Clique em **Open chat** e pergunte.
+5. Acompanhe o painel **Logs**, ao lado do chat: cada nó executado aparece lá.
+
+> A aba **Executions** fica vazia de propósito: o histórico não é gravado, para não armazenar dados pessoais.
+
+### Se aparecer "Failed to receive response"
+Confira se o endereço do navegador é `localhost:5678` e recarregue a página.

@@ -1,0 +1,23 @@
+# segredos e config local
+.env
+# PDFs do autor (dados que não podem sair da máquina / ir ao repositório)
+data/raw/*
+!data/raw/.gitkeep
+data/ingest-manifest.json
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime local
+langfuse-data/
+eval/reports/*.json
+.DS_Store
+**/ingest-manifest.json
+*.egg-info/
+# cópia preenchida do modelo é pessoal
+docs/governanca/roteiro-entrevista.md
+
+# PDFs são confidenciais, em qualquer pasta
+*.pdf
+*.PDF

@@ -1,0 +1,60 @@
+name: assistente-estudos
+include:
+  - docker-compose.langfuse.yml
+services:
+  n8n:
+    image: n8nio/n8n:2.48.8
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - TZ=America/Sao_Paulo
+      # privacidade (LGPD): não gravar perguntas (podem ter PII) no histórico de execuções; sem telemetria
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none
+      - EXECUTIONS_DATA_SAVE_ON_ERROR=none
+      - EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS=false
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=24
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_TEMPLATES_ENABLED=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 1g
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      - "127.0.0.1:6333:6333"
+    environment:
+      - QDRANT__TELEMETRY_DISABLED=true
+    volumes:
+      - qdrant_data:/qdrant/storage
+    mem_limit: 512m
+    restart: unless-stopped
+  gateway:
+    build: ./gateway
+    ports:
+      - "127.0.0.1:8000:8000"
+    # privilégio mínimo: só as variáveis que o gateway precisa (não repassa segredos do Langfuse/Postgres)
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - QDRANT_URL=http://qdrant:6333
+      - LLM_MODEL=${LLM_MODEL:-llama3.2}
+      - EMBED_MODEL=${EMBED_MODEL:-embeddinggemma}
+      - RETRIEVAL_MIN_SCORE=${RETRIEVAL_MIN_SCORE:-0.5}
+      - TOPIC_MIN_SIMILARITY=${TOPIC_MIN_SIMILARITY:-0.5}
+      - LANGFUSE_HOST=http://langfuse-web:3000
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - qdrant
+    mem_limit: 1g
+    restart: unless-stopped
+volumes:
+  n8n_data:
+  qdrant_data:
