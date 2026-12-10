@@ -20,8 +20,8 @@ flowchart TD
 
 | Peça | Papel |
 |---|---|
-| **n8n** | Orquestra o fluxo e oferece o chat |
-| **Gateway** (Python/FastAPI) | Guardrails, RAG, scraping governado, traces |
+| **n8n** | Orquestra o fluxo |
+| **Gateway** (Python/FastAPI) | Interface web, guardrails, RAG, scraping governado, traces |
 | **Qdrant** | Busca nos PDFs |
 | **Ollama** | Modelo (`llama3.2`) e embeddings (`embeddinggemma`) |
 | **Langfuse** | Observabilidade |
@@ -44,6 +44,7 @@ Os conjuntos são pequenos, escritos por mim, e os controles foram ajustados olh
 - A avaliação de busca nos PDFs (`retrieval`) ainda não tem exemplos.
 - Os guardrails são heurísticas e não cobrem todos os ataques nem todos os dados pessoais.
 - Não há limite de requisições nem expiração automática das traces.
+- O chat não tem autenticação: é para uso apenas na própria máquina.
 
 ## Subir (na raiz do projeto)
 
@@ -75,13 +76,16 @@ python3.11 -m venv gateway/.venv && gateway/.venv/bin/pip install -e "gateway[de
 OLLAMA_URL=http://localhost:11434 QDRANT_URL=http://localhost:6333 gateway/.venv/bin/python -m gateway.ingest.cli data/raw
 ```
 
-**6. Chat:** abra <http://localhost:5678>, importe `n8n/workflows/assistente.json` e clique em **Open chat** ([passo a passo](docs/governanca/fluxo-n8n.md)).
+**6. Fluxo:** abra <http://localhost:5678>, importe `n8n/workflows/assistente.json` e clique em **Publish** ([passo a passo](docs/governanca/fluxo-n8n.md)).
+
+**7. Chat:** abra <http://localhost:8000>.
 
 ## Endereços (só na sua máquina)
 
 | Serviço | Endereço |
 |---|---|
-| Chat (n8n) | <http://localhost:5678> |
+| Chat | <http://localhost:8000> |
+| Fluxo (n8n) | <http://localhost:5678> |
 | Traces (Langfuse) | <http://localhost:3000> |
 | Gateway | <http://localhost:8000/health> |
 | Qdrant | <http://localhost:6333/dashboard> |

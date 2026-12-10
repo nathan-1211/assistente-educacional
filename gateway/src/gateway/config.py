@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     retrieval_min_score: float = 0.5  # ajustável por variável de ambiente
     top_k: int = 4
     max_answer_chars: int = 4000
+    n8n_chat_url: str = "http://n8n:5678/webhook/assistente/chat"
     scrape_allowlist: list[str] = ["docs.flutter.dev", "api.flutter.dev"]
     max_question_chars: int = 2000
     topic_min_similarity: float = 0.5  # ajustável por variável de ambiente

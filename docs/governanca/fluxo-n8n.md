@@ -27,17 +27,18 @@ Em `gateway/tests/test_workflow.py`:
 - A resposta final só existe depois do guard de saída.
 - O Scrape só é acionado quando os PDFs não bastam: nota abaixo do limiar ou recusa do modelo.
 - Cada pergunta vai à web no máximo uma vez.
+- O webhook do chat só libera leitura para `http://localhost:8000` e não usa a página hospedada do n8n.
 - Quando um dado pessoal é detectado, a resposta avisa a pessoa para não enviar dados pessoais.
 
-Uma nota ao lado do nó **Chat** traz o mesmo aviso antes do primeiro envio. O chat do editor do n8n não mostra mensagem de abertura.
+Uma nota ao lado do nó **Chat** traz o mesmo aviso antes do primeiro envio. O chat do editor do n8n não mostra mensagem de abertura; a página em `localhost:8000` mostra.
 
 ## Como usar
 
 1. Abra **<http://localhost:5678>** (use `localhost`, o endereço que o n8n anuncia).
 2. Crie a conta local, se for a primeira vez.
 3. **Workflows → Import from file** → `n8n/workflows/assistente.json`. Depois de uma mudança no arquivo, importe de novo em um fluxo novo.
-4. Clique em **Open chat** e pergunte.
-5. Acompanhe o painel **Logs**, ao lado do chat: cada nó executado aparece lá.
+4. Clique em **Publish** e use o chat em **<http://localhost:8000>** ([ADR-006](adr/006-interface-web.md)). Para depurar, **Open chat** no editor continua disponível.
+5. No chat do editor, o painel **Logs** mostra cada nó executado.
 
 > A aba **Executions** fica vazia de propósito: o histórico não é gravado, para não armazenar dados pessoais.
 

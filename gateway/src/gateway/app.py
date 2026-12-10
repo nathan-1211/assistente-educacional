@@ -2,6 +2,7 @@ import logging
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from gateway import ollama, store
 from gateway.config import get_settings
@@ -12,6 +13,7 @@ from gateway.generate import build_messages
 from gateway.prompts import REFUSAL_TEXT, SYSTEM_PROMPT, is_refusal
 from gateway.scrape import service as scrape_service
 from gateway.tracing import traced
+from gateway.ui import STATIC, router as ui_router
 from gateway.schemas import Ask, ChunkOut, GenerateIn, GenerateOut, GuardResult, OutputIn, RetrieveOut, ScrapeOut
 
 log = logging.getLogger(__name__)
@@ -31,6 +33,8 @@ def register_error_handlers(app: FastAPI) -> None:
 
 app = FastAPI(title="Gateway de governança — Assistente de Estudos Flutter")
 register_error_handlers(app)
+app.include_router(ui_router)
+app.mount("/ui", StaticFiles(directory=STATIC), name="ui")
 
 
 @app.get("/health")

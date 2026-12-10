@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de Estudos Flutter</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">F</div>
+    <div>
+      <h1>Assistente de Estudos Flutter</h1>
+      <p>Roda na sua máquina</p>
+    </div>
+  </header>
+
+  <main id="messages" aria-live="polite">
+    <section id="welcome">
+      <h2>O que você quer estudar hoje?</h2>
+      <p class="warning"><strong>Não envie dados pessoais</strong> (CPF, CNPJ, e-mail ou telefone).</p>
+      <div class="suggestions">
+        <button type="button">O que é um StatefulWidget?</button>
+        <button type="button">Como organizar widgets em uma coluna?</button>
+        <button type="button">Como validar um formulário?</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <form id="form">
+      <textarea id="input" rows="1" maxlength="2000" placeholder="Pergunte sobre Flutter ou Dart" aria-label="Sua pergunta" required></textarea>
+      <button id="send" type="submit">Enviar</button>
+    </form>
+    <p>Resposta gerada por IA, que pode errar. Confira as fontes.</p>
+  </footer>
+</body>
+</html>

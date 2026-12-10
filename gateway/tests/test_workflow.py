@@ -122,3 +122,10 @@ def test_every_answer_carries_the_personal_data_notice(wf, name):
 def test_personal_data_warning_is_visible_next_to_the_chat(wf):
     notes = [n["parameters"]["content"] for n in wf["nodes"] if n["type"].endswith("stickyNote")]
     assert any("Não envie dados pessoais" in c for c in notes)
+
+
+def test_chat_webhook_for_the_web_page(wf):
+    chat = _node(wf, "Chat")
+    assert chat["webhookId"] == "assistente"
+    assert chat["parameters"]["public"] is True and chat["parameters"]["mode"] == "webhook"  # sem página hospedada (CDN)
+    assert chat["parameters"]["options"]["allowedOrigins"] == "http://localhost:8000"

@@ -11,10 +11,10 @@ PDFs, vetores, modelo e traces ficam na máquina. A única saída de rede é `GE
 ## 3. Minimização
 CPF, CNPJ, e-mail e telefone são mascarados antes do envio ao modelo e de qualquer registro.
 
-> **Exceção documentada:** a pergunta original transita em memória entre o n8n e o gateway. O n8n não a grava.
+> **Exceção documentada:** a pergunta original transita em memória entre o navegador, o gateway e o n8n. Nenhum deles a grava.
 
 ## 4. Transparência
-Toda resposta cita a fonte (PDF e página, ou URL). Sem contexto, o sistema recusa em vez de inventar.
+Toda resposta cita a fonte (PDF e página, ou URL). Sem contexto, o sistema recusa em vez de inventar. A página informa que a resposta é gerada por IA e pede para não enviar dados pessoais.
 
 ## 5. Supervisão humana
 O autor revisa os resultados da avaliação antes de qualquer uso além do estudo.

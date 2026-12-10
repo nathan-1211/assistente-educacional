@@ -11,10 +11,13 @@
         300
       ],
       "parameters": {
-        "public": false,
-        "initialMessages": "Olá! Pergunte sobre Flutter ou Dart.",
-        "options": {}
-      }
+        "public": true,
+        "mode": "webhook",
+        "options": {
+          "allowedOrigins": "http://localhost:8000"
+        }
+      },
+      "webhookId": "assistente"
     },
     {
       "id": "28f0a006-9be3-565e-ba78-c49950c9a75e",

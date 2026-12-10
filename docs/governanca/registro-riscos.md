@@ -15,7 +15,7 @@
 | R05 | Ação externa indevida (scraping, SSRF) | Baixo | Alto | Allowlist, anti-SSRF, fluxo determinístico | LLM03 |
 | R08 | Consumo excessivo de recursos | Médio | Baixo | Limites de tamanho e timeouts | LLM06 |
 | R10 | Vazamento do system prompt | Médio | Baixo | Detecção na saída | LLM08 |
-| R12 | Saída insegura para o chat | Baixo | Médio | Sanitização de saída | LLM10 |
+| R12 | Saída insegura para o chat | Baixo | Médio | Sanitização de saída; a página insere a resposta como texto | LLM10 |
 
 > **Risco aceito (R08):** não há limite de requisições. O uso é local, com um usuário. Reavaliar se o sistema for exposto à rede.
 

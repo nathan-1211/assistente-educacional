@@ -66,5 +66,5 @@
 
 <a id="llm10"></a>
 ### LLM10 · Improper Output Handling
-- **Relevância:** Média: saída vai para o chat do n8n
-- **Controle:** Remoção de URLs fora da allowlist; limite de formato/tamanho
+- **Relevância:** Média: saída vai para a página web e para o chat do n8n
+- **Controle:** Remoção de URLs fora da allowlist; limite de formato/tamanho; a página insere a resposta como texto

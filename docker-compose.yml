@@ -46,6 +46,7 @@ services:
       - EMBED_MODEL=${EMBED_MODEL:-embeddinggemma}
       - RETRIEVAL_MIN_SCORE=${RETRIEVAL_MIN_SCORE:-0.5}
       - TOPIC_MIN_SIMILARITY=${TOPIC_MIN_SIMILARITY:-0.5}
+      - N8N_CHAT_URL=${N8N_CHAT_URL:-http://n8n:5678/webhook/assistente/chat}
       - LANGFUSE_HOST=http://langfuse-web:3000
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
