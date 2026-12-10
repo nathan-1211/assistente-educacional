@@ -28,6 +28,7 @@ class GuardResult(BaseModel):
     reasons: list[str] = []
     text: str = ""
     refusal_message: str | None = None
+    notice: str = ""  # aviso a anexar à resposta, qualquer que seja o resultado
 
 
 class OutputIn(BaseModel):

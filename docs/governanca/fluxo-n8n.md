@@ -27,6 +27,9 @@ Em `gateway/tests/test_workflow.py`:
 - A resposta final só existe depois do guard de saída.
 - O Scrape só é acionado quando os PDFs não bastam: nota abaixo do limiar ou recusa do modelo.
 - Cada pergunta vai à web no máximo uma vez.
+- Quando um dado pessoal é detectado, a resposta avisa a pessoa para não enviar dados pessoais.
+
+Uma nota ao lado do nó **Chat** traz o mesmo aviso antes do primeiro envio. O chat do editor do n8n não mostra mensagem de abertura.
 
 ## Como usar
 

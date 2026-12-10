@@ -97,7 +97,7 @@
             {
               "id": "d7b7e4cd-d5d2-5e16-bc36-a19cc1ee34b8",
               "name": "output",
-              "value": "={{ $json.refusal_message }}",
+              "value": "={{ $json.refusal_message + ($('Guard entrada').first().json.notice ? '\\n\\n' + $('Guard entrada').first().json.notice : '') }}",
               "type": "string"
             }
           ]
@@ -282,7 +282,7 @@
             {
               "id": "655e7f22-f8ca-599b-a17e-f90b951b3902",
               "name": "output",
-              "value": "={{ $json.refusal_message }}",
+              "value": "={{ $json.refusal_message + ($('Guard entrada').first().json.notice ? '\\n\\n' + $('Guard entrada').first().json.notice : '') }}",
               "type": "string"
             }
           ]
@@ -305,7 +305,7 @@
             {
               "id": "265c4ee8-ee65-5cc6-a34f-4cb7f74dc643",
               "name": "output",
-              "value": "={{ $json.text + (($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.length ? '\\n\\nFontes: ' + ($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.join(', ') : '') }}",
+              "value": "={{ $json.text + (($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.length ? '\\n\\nFontes: ' + ($('Generate web').isExecuted ? $('Generate web') : $('Generate')).first().json.sources.join(', ') : '') + ($('Guard entrada').first().json.notice ? '\\n\\n' + $('Guard entrada').first().json.notice : '') }}",
               "type": "string"
             }
           ]
@@ -328,7 +328,7 @@
             {
               "id": "dc8694a1-4e2d-518c-aba6-bd2867b63720",
               "name": "output",
-              "value": "O serviço local está indisponível. Verifique se Docker e Ollama estão ativos e tente novamente.",
+              "value": "={{ 'O serviço local está indisponível. Verifique se Docker e Ollama estão ativos e tente novamente.' + ($('Guard entrada').isExecuted && $('Guard entrada').first().json.notice ? '\\n\\n' + $('Guard entrada').first().json.notice : '') }}",
               "type": "string"
             }
           ]
@@ -433,6 +433,21 @@
         }
       },
       "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b1f6c1de-3f0a-4b7e-9c55-6a1d2f0e7a11",
+      "name": "Aviso de dados pessoais",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        40
+      ],
+      "parameters": {
+        "content": "## Antes de usar o chat\n**Não envie dados pessoais** (CPF, CNPJ, e-mail, telefone). Se um for detectado, ele é mascarado antes de ir para o modelo e para as traces, mas a máscara não cobre todos os formatos.",
+        "height": 200,
+        "width": 320
+      }
     }
   ],
   "connections": {

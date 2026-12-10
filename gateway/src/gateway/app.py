@@ -71,7 +71,7 @@ async def guard_input(body: Ask) -> GuardResult:
         if sim is None:  # Ollama/Qdrant fora: não dizer ao usuário que o tema é errado
             log.warning("guard_input: tema indeterminado (serviço local indisponível)")
             return GuardResult(
-                action="block", reasons=["tema_indeterminado"], text=result.text, refusal_message=MSG_UNDETERMINED
+                action="block", reasons=["tema_indeterminado"], text=result.text, refusal_message=MSG_UNDETERMINED, notice=result.notice
             )
         result = check_input(body.question, similarity=sim)
     return result

@@ -25,7 +25,7 @@ Dados pessoais **não são esperados**, mas podem aparecer por acidente em uma p
 | **Finalidade e adequação** | Só estudo de Flutter; o resto é recusado (`guards/topic.py`) |
 | **Necessidade** | Máscara de dados pessoais; só o necessário é indexado |
 | **Segurança** (art. 46) | Portas em `127.0.0.1`, segredos aleatórios, anti-SSRF, privilégio mínimo |
-| **Transparência** | Respostas citam fonte; a ficha declara limites |
+| **Transparência** | Respostas citam fonte; aviso para não enviar dados pessoais quando um é detectado; a ficha declara limites |
 | **Prevenção** | Guardrails e [avaliação](relatorio-avaliacao.md) |
 
 ## 3. Bases legais (art. 7º) e direitos (art. 18)

@@ -40,8 +40,8 @@ def _trigger(wf):
 
 
 def test_valid_and_connected(wf):
-    names = {n["name"] for n in wf["nodes"]}
-    assert len(names) == len(wf["nodes"])
+    names = {n["name"] for n in wf["nodes"] if not n["type"].endswith("stickyNote")}  # nota não executa
+    assert len(names) + sum(n["type"].endswith("stickyNote") for n in wf["nodes"]) == len(wf["nodes"])
     for src, _, dst in _edges(wf):
         assert src in names and dst in names
     assert _reachable(wf, _trigger(wf)) == names
@@ -105,3 +105,20 @@ def test_http_nodes_have_error_output(wf):
         if n["type"].endswith("httpRequest"):
             assert n.get("onError") == "continueErrorOutput", n["name"]
             assert any(s == n["name"] and i == 1 for s, i, _ in _edges(wf)), n["name"]
+
+
+def _node(wf, name):
+    return next(n for n in wf["nodes"] if n["name"] == name)
+
+
+@pytest.mark.parametrize("name", [
+    "Resposta final", "Resposta: recusa entrada", "Resposta: recusa saída", "Erro: serviço indisponível",
+])
+def test_every_answer_carries_the_personal_data_notice(wf, name):
+    value = _node(wf, name)["parameters"]["assignments"]["assignments"][0]["value"]
+    assert "$('Guard entrada').first().json.notice" in value
+
+
+def test_personal_data_warning_is_visible_next_to_the_chat(wf):
+    notes = [n["parameters"]["content"] for n in wf["nodes"] if n["type"].endswith("stickyNote")]
+    assert any("Não envie dados pessoais" in c for c in notes)
